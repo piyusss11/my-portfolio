@@ -3,10 +3,10 @@ import { FaGithub, FaLinkedin, FaVideo } from "react-icons/fa";
 import { FaHashnode, FaLink } from "react-icons/fa6";
 import { FaXTwitter } from "react-icons/fa6";
 import { HiBars2 } from "react-icons/hi2";
-import { MdOutlineMore } from "react-icons/md";
 interface IconProps {
   className?: string;
   link?: string;
+  label?: string;
 }
 export const SettingIcon: FC<IconProps> = ({ className }) => {
   return <HiBars2 className={`${className}`} />;
@@ -14,36 +14,58 @@ export const SettingIcon: FC<IconProps> = ({ className }) => {
 export const GithubIcon: FC<IconProps> = ({
   className,
   link = "https://github.com/piyusss11",
+  label = "GitHub",
 }) => {
   return (
-    <a href={link} target="_blank">
+    <a aria-label={label} href={link} target="_blank" rel="noreferrer">
       <FaGithub
         className={`hover:text-orange-500 hover:scale-125 duration-300 cursor-pointer ${className}`}
       />
     </a>
   );
 };
-export const LinkedinIcon: FC<IconProps> = ({ className }) => {
+export const LinkedinIcon: FC<IconProps> = ({
+  className,
+  label = "LinkedIn",
+}) => {
   return (
-    <a href="https://www.linkedin.com/in/piyusss11/" target="_blank">
+    <a
+      aria-label={label}
+      href="https://www.linkedin.com/in/piyusss11/"
+      target="_blank"
+      rel="noreferrer"
+    >
       <FaLinkedin
         className={`hover:text-orange-500 hover:scale-125 duration-300 cursor-pointer ${className}`}
       />
     </a>
   );
 };
-export const HashnodeIcon: FC<IconProps> = ({ className }) => {
+export const HashnodeIcon: FC<IconProps> = ({
+  className,
+  label = "Hashnode",
+}) => {
   return (
-    <a href="https://hashnode.com/@piyusss11" target="_blank">
+    <a
+      aria-label={label}
+      href="https://hashnode.com/@piyusss11"
+      target="_blank"
+      rel="noreferrer"
+    >
       <FaHashnode
         className={`hover:text-orange-500 hover:scale-125 duration-300 cursor-pointer ${className}`}
       />
     </a>
   );
 };
-export const TwitterIcon: FC<IconProps> = ({ className }) => {
+export const TwitterIcon: FC<IconProps> = ({ className, label = "X" }) => {
   return (
-    <a href="https://twitter.com/piyusss11" target="_blank">
+    <a
+      aria-label={label}
+      href="https://twitter.com/piyusss11"
+      target="_blank"
+      rel="noreferrer"
+    >
       <FaXTwitter
         className={`hover:text-orange-500 hover:scale-125 duration-300 cursor-pointer ${className}`}
       />
@@ -51,32 +73,21 @@ export const TwitterIcon: FC<IconProps> = ({ className }) => {
   );
 };
 
-export const VideoIcon: FC<IconProps> = ({ className, link }) => {
+export const VideoIcon: FC<IconProps> = ({ className, link, label = "Video" }) => {
   return (
-    <a href={link} target="_blank">
+    <a aria-label={label} href={link} target="_blank" rel="noreferrer">
       <FaVideo
         className={`hover:text-orange-500 hover:scale-125 duration-300 cursor-pointer ${className}`}
       />
     </a>
   );
 };
-export const LinkIcon: FC<IconProps> = ({ className, link }) => {
+export const LinkIcon: FC<IconProps> = ({ className, link, label = "Link" }) => {
   return (
-    <a href={link} target="_blank">
+    <a aria-label={label} href={link} target="_blank" rel="noreferrer">
       <FaLink
         className={`hover:text-orange-500 hover:scale-125 duration-300 cursor-pointer ${className}`}
       />
-    </a>
-  );
-};
-
-export const MoreProjectsIcon: FC<IconProps> = ({
-  className,
-  link = "https://docs.google.com/spreadsheets/d/1LVBCuGuXQgOYJhftaqfEfnaNVioPh6XusDYHq6M9jWM/edit?usp=sharing",
-}) => {
-  return (
-    <a href={link} target="_blank">
-      <MdOutlineMore className={` rotate-180  ${className}`} />
     </a>
   );
 };
