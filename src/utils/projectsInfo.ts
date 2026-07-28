@@ -7,6 +7,9 @@ export interface Project {
   githubLink: string;
   liveLink: string;
   videoLink: string;
+  featured?: boolean;
+  highlight?: string;
+  tags?: string[];
 }
 export const projectsInfo: Project[] = [
   {
@@ -20,6 +23,9 @@ export const projectsInfo: Project[] = [
     liveLink: "",
     videoLink:
       "https://www.loom.com/share/0c34a27e793a4c5b8535e9332e98ddce?sid=20a4a84c-e706-4573-9d8f-d32681194b78",
+    featured: true,
+    highlight: "Full-stack matchmaking app with real-time chat flows.",
+    tags: ["React", "Node", "Realtime"],
   },
   {
     id: "2",
@@ -32,6 +38,7 @@ export const projectsInfo: Project[] = [
     liveLink: "https://foodie-boodie.netlify.app/",
     videoLink:
       "https://www.loom.com/share/7a2c336945b246cb885bf1b85a066749?sid=325ae6a1-7811-43de-9edc-4fd126051587",
+    tags: ["React", "Context API", "API"],
   },
   {
     id: "3",
@@ -43,6 +50,9 @@ export const projectsInfo: Project[] = [
     githubLink: "https://github.com/piyusss11/zentry-website-UI",
     liveLink: "https://zentry-website-ui-eight.vercel.app/",
     videoLink: "https://www.loom.com/share/a3c2145b1a3e4a41802c11afa55a8810",
+    featured: true,
+    highlight: "Motion-heavy interface focused on immersive scroll storytelling.",
+    tags: ["React", "GSAP", "UI"],
   },
   {
     id: "4",
@@ -55,6 +65,9 @@ export const projectsInfo: Project[] = [
     liveLink: "https://netflixgpt-6a242.web.app",
     videoLink:
       "https://www.loom.com/share/ca99824f0c214ccba5c8321a9f856bce?sid=06125eab-a8cf-4175-a00f-b6f2300ca7f4",
+    featured: true,
+    highlight: "Movie discovery experience with Gemini-powered recommendations.",
+    tags: ["React", "Gemini", "Firebase"],
   },
   {
     id: "5",
@@ -67,6 +80,7 @@ export const projectsInfo: Project[] = [
     liveLink: "https://nike-reimagined.netlify.app/",
     videoLink:
       "https://www.loom.com/share/1615b73f484b41c0be6b743c4574bbf1?sid=b66f8ca7-2b62-418f-a818-dbfab8512ffd",
+    tags: ["Animation", "Brand UI", "Hackathon"],
   },
   {
     id: "6",
@@ -78,6 +92,7 @@ export const projectsInfo: Project[] = [
     githubLink: "https://github.com/piyusss11/notSoBrainy",
     liveLink: "",
     videoLink: "https://www.loom.com/share/83d24041735146e8a30bdd6823a64b35",
+    tags: ["Productivity", "Sharing", "Full-stack"],
   },
   {
     id: "7",
@@ -90,6 +105,7 @@ export const projectsInfo: Project[] = [
     liveLink: "",
     videoLink:
       "https://www.loom.com/share/78c512d6371b4f6998c3af789e05e3c5?sid=e8284f05-7113-430d-90fc-55868f4dfc64",
+    tags: ["WebSocket", "Chat", "Realtime"],
   },
   {
     id: "8",
@@ -102,5 +118,6 @@ export const projectsInfo: Project[] = [
     liveLink: "https://my-youtube-app-11.netlify.app/",
     videoLink:
       "https://www.loom.com/share/ac071da3b77947cab9af2d01f004946b?sid=994fb9af-2bcf-4dd3-a7ae-c5567d1aa0f3",
+    tags: ["React", "Live Chat", "Clone"],
   },
 ];

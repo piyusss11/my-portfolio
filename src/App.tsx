@@ -46,7 +46,7 @@ function App() {
   return (
     <>
       <Navbar />
-      <div className="navbar2 fixed bottom-0 z-50 w-16 md:w-24 h-[70vh] flex flex-col justify-between items-center  py-10 md:p-10">
+      <div className="navbar2 fixed bottom-0 z-50 hidden h-[70vh] w-24 flex-col items-center justify-between py-10 md:flex md:p-10">
         <div className="invisible md:flex  items-center -rotate-90 gap-8 duration-300 p-4">
           <p>hello</p>
           <div className="w-20 h-[1px] bg-white/50"></div>
