@@ -26,6 +26,7 @@
 - Blyss: Software Engineer, Feb 2026 - Present. Responsible for the website, portals and apps. Keep the description general; do not add product details from the résumé.
 - Wylo: March 2025 - Feb 2026. We Credit: Feb 2025 - April 2025.
 - Piyush will supply updated projects later; until then keep the current ones.
+- The public address is https://piyusss11.netlify.app. It is written into the link preview tags in `index.html`, and `public/preview.jpg` is the preview card (a capture of the hero at 1200x630).
 - The hero portrait is made from a photo of Piyush in a suit, head to hips.
 - The source photos, their depth maps and the résumé must never be committed or served.
 

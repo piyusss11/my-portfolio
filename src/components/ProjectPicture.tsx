@@ -3,7 +3,15 @@ import Arrow from "./Arrow";
 
 // The screenshot opens the project's first link. The same link is listed in text
 // beside it, so this one is left out of the tab order and hidden from screen readers.
-const ProjectPicture = ({ project, className = "" }: { project: Project; className?: string }) => {
+interface ProjectPictureProps {
+  project: Project;
+  // How wide the picture is shown, so the browser can choose the smallest file.
+  sizes: string;
+  className?: string;
+}
+
+const ProjectPicture = ({ project, sizes, className = "" }: ProjectPictureProps) => {
+  const file = `/images/web/${project.image}`;
   const [first] = projectLinks(project);
   const picture = (
     <span
@@ -14,7 +22,9 @@ const ProjectPicture = ({ project, className = "" }: { project: Project; classNa
         className="h-full w-full object-cover object-top"
         decoding="async"
         loading="lazy"
-        src={project.image}
+        sizes={sizes}
+        src={`${file}-1880.webp`}
+        srcSet={`${file}-960.webp 960w, ${file}-1280.webp 1280w, ${file}-1880.webp 1880w`}
       />
       {first && (
         <span className="picture-action">

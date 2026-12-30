@@ -61,7 +61,11 @@ const FeaturedProject = ({ project, index, sideways, onFocus }: FeaturedProjectP
     >
       <div className="page grid items-center gap-14 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
         <div className="lg:order-last" ref={picture}>
-          <ProjectPicture className="project-picture" project={project} />
+          <ProjectPicture
+            className="project-picture"
+            project={project}
+            sizes="(min-width: 1024px) 50vw, 92vw"
+          />
         </div>
         <div className="project-copy relative">
           <h3 className="text-5xl leading-[0.95] md:text-7xl [@media(max-height:760px)]:lg:text-6xl">
@@ -200,7 +204,10 @@ const Projects = ({ paused }: { paused: boolean }) => {
               className={index < 2 ? "md:col-span-3" : "md:col-span-2"}
               key={project.id}
             >
-              <ProjectPicture project={project} />
+              <ProjectPicture
+                project={project}
+                sizes={`(min-width: 768px) ${index < 2 ? 45 : 30}vw, 92vw`}
+              />
               <h4 className="mt-5 text-[1.75rem] leading-tight">{project.title}</h4>
               <p className="mb-3 mt-2 line-clamp-3 text-xl leading-[1.4] text-ash">{joined(project.description)}</p>
               <ProjectLinks project={project} />

@@ -13,8 +13,9 @@ Visual style, content rules, and the validation checklist live in AGENTS.md, imp
 - `npm run lint`: ESLint over the repo
 - `npm run preview`: serve the production build
 - `node scripts/build-face.mjs <photo> <depth-map>`: regenerate the particle portrait in `public/face`. The inputs are local, gitignored files.
+- `node scripts/build-images.mjs`: make the small WebP screenshots in `public/images/web` that the site loads. Run it after adding a PNG or JPEG to `public/images`, then use its name without the extension as `image` in `projectsInfo.ts`.
 
-There is no test runner. A `bun.lock` is also checked in, but npm and `package-lock.json` are the source of truth.
+There is no test runner. Use npm; `package-lock.json` is the only lock file.
 
 ## Architecture
 
