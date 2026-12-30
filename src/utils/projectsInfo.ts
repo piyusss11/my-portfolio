@@ -1,3 +1,6 @@
+// Behind the featured projects: two joined worlds, a ringed giant, a world with moons.
+// In the experience section: a stormy, a banded and a cratered world.
+export type PlanetKind = "pair" | "ringed" | "moons" | "storm" | "banded" | "craters";
 
 export interface Project {
   id?: string;
@@ -10,13 +13,14 @@ export interface Project {
   featured?: boolean;
   highlight?: string;
   tags?: string[];
+  planet?: { kind: PlanetKind; colour: string };
 }
 export const projectsInfo: Project[] = [
   {
     id: "1",
     title: "Dev Tinder",
     description:
-      "DevTinder is a full-stack application inspired by Tinder, aimed at connecting developers.The project emphasizes building a comprehensive full-stack solution that allows users to send connection requests, and once matched, engage in real-time conversations.",
+      "DevTinder is a full-stack application inspired by Tinder, aimed at connecting developers. The project emphasizes building a comprehensive full-stack solution that allows users to send connection requests, and once matched, engage in real-time conversations.",
     image:
       "/images/devtinder1.png",
     githubLink: "https://github.com/piyusss11/devTinder",
@@ -26,6 +30,7 @@ export const projectsInfo: Project[] = [
     featured: true,
     highlight: "Full-stack matchmaking app with real-time chat flows.",
     tags: ["React", "Node", "Realtime"],
+    planet: { kind: "pair", colour: "#f58a70" },
   },
   {
     id: "2",
@@ -53,6 +58,7 @@ export const projectsInfo: Project[] = [
     featured: true,
     highlight: "Motion-heavy interface focused on immersive scroll storytelling.",
     tags: ["React", "GSAP", "UI"],
+    planet: { kind: "ringed", colour: "#74bfe6" },
   },
   {
     id: "4",
@@ -68,6 +74,7 @@ export const projectsInfo: Project[] = [
     featured: true,
     highlight: "Movie discovery experience with Gemini-powered recommendations.",
     tags: ["React", "Gemini", "Firebase"],
+    planet: { kind: "moons", colour: "#e3b04b" },
   },
   {
     id: "5",
@@ -121,3 +128,13 @@ export const projectsInfo: Project[] = [
     tags: ["React", "Live Chat", "Clone"],
   },
 ];
+
+export const featuredProjects = projectsInfo.filter((project) => project.featured);
+export const otherProjects = projectsInfo.filter((project) => !project.featured);
+
+export const projectLinks = ({ liveLink, videoLink, githubLink }: Project) =>
+  [
+    { label: "Live site", action: "Open live site", href: liveLink },
+    { label: "Demo video", action: "Watch demo", href: videoLink },
+    { label: "Code", action: "View code", href: githubLink },
+  ].filter(({ href }) => href);
