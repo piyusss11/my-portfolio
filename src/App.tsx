@@ -1,76 +1,57 @@
-import Navbar from "./components/Navbar";
-import Hero from "./pages/Hero";
+import { useEffect, useState } from "react";
+import Nav from "./components/Nav";
+import { openPage, useIntroPhase } from "./lib/intro";
+import { usePaused } from "./lib/motion";
+import { useSectionLinks } from "./lib/useSectionLinks";
+import { useSmoothScroll } from "./lib/useSmoothScroll";
 import About from "./pages/About";
-import Experience from "./pages/Experience";
 import Contact from "./pages/Contact";
+import Experience from "./pages/Experience";
+import Hero from "./pages/Hero";
 import Projects from "./pages/Projects";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { GithubIcon, HashnodeIcon, LinkedinIcon } from "./components/Icons";
+import Backdrop from "./scene/Backdrop";
+
+const supportsWebGL = () => {
+  const context = document.createElement("canvas").getContext("webgl2");
+  context?.getExtension("WEBGL_lose_context")?.loseContext();
+  return Boolean(context);
+};
 
 function App() {
-  gsap.registerPlugin(ScrollTrigger);
-  useGSAP(() => {
-    ScrollTrigger.defaults({
-      scroller: ".wrapper",
-    });
-    const panels = gsap.utils.toArray<HTMLElement>(".panel");
-    panels.forEach((panel, i) => {
-      gsap.to(`.bullet-${i + 1}`, {
-        background: "#fff",
-        scrollTrigger: {
-          trigger: panel,
-          start: "top center",
-          end: "bottom center",
-          toggleActions: "play reverse play reverse",
-          onEnter: () => setDotActive(i),
-          onLeave: () => setDotInactive(i),
-        },
-      });
-    });
+  const paused = usePaused();
+  const [has3D, setHas3D] = useState(supportsWebGL);
+  const inHole = useIntroPhase() === "hole";
+  useSmoothScroll(!paused);
+  useSectionLinks();
 
-    const setDotActive = (index: number) => {
-      const dot = document.querySelector(`.bullet-${index + 1}`);
-      if (dot) {
-        dot.classList.add("bg-white");
-      }
-    };
-    const setDotInactive = (index: number) => {
-      const dot = document.querySelector(`.bullet-${index + 1}`);
-      if (dot) {
-        dot.classList.remove("bg-white");
-      }
-    };
-  }, []);
+  // Without the scene there is no opening to wait for.
+  useEffect(() => {
+    if (!has3D) openPage();
+  }, [has3D]);
+
   return (
     <>
-      <Navbar />
-      <div className="navbar2 fixed bottom-0 z-50 hidden h-[70vh] w-24 flex-col items-center justify-between py-10 md:flex md:p-10">
-        <div className="invisible md:flex  items-center -rotate-90 gap-8 duration-300 p-4">
-          <p>hello</p>
-          <div className="w-20 h-[1px] bg-white/50"></div>
-          <p>World</p>
-        </div>
-        <div className="flex flex-col gap-8">
-          <GithubIcon />
-          <LinkedinIcon />
-          <HashnodeIcon />
-        </div>
-      </div>
-      <div className="bullets fixed top-1/2 right-5 md:right-10 z-50 space-y-3">
-        <div className="bg-white/25 size-1 md:size-2 rounded-full bullet-1 duration-300"></div>
-        <div className="bg-white/25 size-1 md:size-2 rounded-full bullet-2 duration-300"></div>
-        <div className="bg-white/25 size-1 md:size-2 rounded-full bullet-3 duration-300"></div>
-        <div className="bg-white/25 size-1 md:size-2 rounded-full bullet-4 duration-300"></div>
-        <div className="bg-white/25 size-1 md:size-2 rounded-full bullet-5 duration-300"></div>
-      </div>
-      <div className="wrapper">
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Contact />
+      {has3D && <Backdrop onError={() => setHas3D(false)} paused={paused} />}
+      {inHole && (
+        <button
+          className="star-link star-link--quiet fixed bottom-6 right-6 z-50 cursor-pointer px-4 py-3 text-meta"
+          onClick={openPage}
+          type="button"
+        >
+          Skip intro
+        </button>
+      )}
+      <div
+        className={`transition-opacity duration-1000 ease-out ${inHole ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      >
+        <Nav paused={paused} />
+        <main>
+          <Hero showStill={!has3D} />
+          <About flat={!has3D} />
+          <Experience flat={!has3D} />
+          <Projects paused={paused} />
+          <Contact flat={!has3D} />
+        </main>
       </div>
     </>
   );

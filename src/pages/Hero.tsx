@@ -1,26 +1,34 @@
-const Hero = () => {
-  return (
-    <section className="panel h-screen relative snap-start">
-      <div className="shape absolute w-[20rem] h-[10rem] md:w-[40rem] md:h-[20rem] rotate-45 top-20 md:top-40 right-10 md:right-40"></div>
-
-      <div className="h-full backdrop-blur-3xl px-6 md:px-40 flex items-center">
-        <div className="heroText flex flex-col gap-3 md:gap-5 w-full md:w-3/4">
-          <span className="opacity-50 text-lg md:text-xl">
-            Development & Design
-          </span>
-
-          <h1 className="text-3xl md:text-7xl leading-tight">
-            Writing code is like being in 'The Matrix' -
+const Hero = ({ showStill }: { showStill: boolean }) => (
+  <section className="relative flex min-h-svh items-end md:items-center" id="top">
+    {showStill && (
+      <img
+        alt=""
+        className="absolute left-1/2 top-12 -z-10 h-[72svh] w-auto max-w-none -translate-x-1/2 md:left-auto md:right-[6vw] md:top-1/2 md:h-[94svh] md:-translate-y-[44%] md:translate-x-0"
+        src="/face/still.webp"
+      />
+    )}
+    <div className="w-full bg-gradient-to-t from-void via-void/85 to-transparent pb-10 pt-24 md:bg-none md:py-24">
+      <div className="page">
+        <div className="md:max-w-[52%]">
+          <h1 className="text-[clamp(3.25rem,8.5vw,8rem)] leading-[0.95] tracking-[-0.02em]">
+            Piyush Chauhan
           </h1>
-
-          <p className="text-lg md:text-4xl text-gray-300">
-            You either take the red pill and debug reality, or you take the blue
-            pill and pretend everything works!
+          <p className="mt-7 max-w-[34ch] text-lead">
+            Writing code is like being in The Matrix: take the red pill and debug
+            reality, or the blue pill and pretend everything works.
           </p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-4 text-body">
+            <a className="horizon-button" href="#work">
+              View work
+            </a>
+            <a className="star-link star-link--rest py-2" href="#contact">
+              Contact
+            </a>
+          </div>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Hero;

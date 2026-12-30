@@ -1,54 +1,69 @@
-const About = () => {
-  return (
-    <section className="panel h-screen relative snap-start">
-      <div className="shape absolute w-full h-[50vh] rotate-180 left-0 right-0"></div>
-      <div className="h-full w-full backdrop-blur-3xl flex flex-col justify-center px-6 md:px-20 lg:px-40">
-        <h1 className="text-4xl md:text-6xl lg:text-8xl md:p-10 lg:p-20 text-center md:text-left">
-          About
-        </h1>
+import { anchorTo } from "../lib/anchors";
+import { skillGroups } from "../utils/skillsInfo";
 
-        <div className="w-full md:w-3/4 lg:w-1/2 self-center flex flex-col gap-4 md:gap-6 text-center md:text-lg md:text-left">
-          <p>
-            Dynamic and detail-oriented Product Developer skilled in designing,
-            developing, and maintaining responsive websites and web
-            applications. Proficient in front-end and back-end technologies,
-            with expertise in web3, I excel at turning complex problems into
-            elegant solutions for seamless user experiences.
-          </p>
-          <p>
-            With a strong emphasis on user experience and interface design, I
-            create engaging digital products—because life’s too short for clunky
-            interfaces and slow loading times!
-          </p>
-        </div>
-
-        <div className="px-4 py-10 md:py-20">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-around gap-10 md:gap-20 lg:gap-40">
-            <h1 className="text-3xl md:text-5xl text-center md:text-left">
-              Services
-            </h1>
-
-            <div className="grid grid-cols-2 gap-8 md:flex md:gap-16">
-              <ul className="space-y-2 text-center md:text-left">
-                <p className="font-semibold">Development</p>
-                <li className="opacity-70">Front-end</li>
-                <li className="opacity-70">Back-end</li>
-                <li className="opacity-70">Fullstack</li>
-                <li className="opacity-70">Web3</li>
-              </ul>
-              <ul className="space-y-2 text-center md:text-left">
-                <p className="font-semibold">Other Skills</p>
-                <li className="opacity-70">UI/UX Design</li>
-                <li className="opacity-70">Performance Optimization</li>
-                <li className="opacity-70">SEO & Accessibility</li>
-                <li className="opacity-70">API Development</li>
+// Without the canvas, the stars and lines are drawn as plain HTML and SVG.
+const About = ({ flat }: { flat: boolean }) => (
+  <section className="flex min-h-svh items-center py-32" id="about">
+    <div className="page">
+      <h2 className="max-w-4xl text-[clamp(2.375rem,1.7rem+2.9vw,4.25rem)] leading-[1.08]">
+        I build the whole product, from the first user flow to the release.
+      </h2>
+      <p className="mt-8 max-w-[62ch] text-body text-ash">
+        My work runs across mobile and web: onboarding, payments, analytics and
+        the interface that holds them together. I care about that last part most,
+        because life’s too short for clunky interfaces and slow loading times.
+      </p>
+      <div className="mt-20 grid gap-x-8 gap-y-20 lg:grid-cols-3">
+        {skillGroups.map(({ name, skills, lines }, group) => (
+          <div className="mx-auto w-full max-w-md" key={name}>
+            <h3 className="text-center text-lead">{name}</h3>
+            <div className="relative mt-8 h-80" ref={anchorTo("skills", group)}>
+              {flat && (
+                <svg
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full stroke-white/25"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 100 100"
+                >
+                  {lines.map(([a, b]) => (
+                    <line
+                      key={`${a}-${b}`}
+                      vectorEffect="non-scaling-stroke"
+                      x1={skills[a].x}
+                      x2={skills[b].x}
+                      y1={skills[a].y}
+                      y2={skills[b].y}
+                    />
+                  ))}
+                </svg>
+              )}
+              <ul>
+                {skills.map((skill) => (
+                  <li
+                    className={`absolute -translate-y-1/2 text-label lg:text-lg lg:leading-[1.15] xl:text-[1.3125rem] xl:leading-[1.15] ${skill.label === "left" ? "pr-4 text-right" : "pl-4"}`}
+                    key={skill.name}
+                    style={
+                      skill.label === "left"
+                        ? { right: `${100 - skill.x}%`, top: `${skill.y}%`, maxWidth: `${skill.x}%` }
+                        : { left: `${skill.x}%`, top: `${skill.y}%`, maxWidth: `${100 - skill.x}%` }
+                    }
+                  >
+                    {flat && (
+                      <span
+                        aria-hidden="true"
+                        className={`absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-bone ${skill.label === "left" ? "-right-[3px]" : "-left-[3px]"}`}
+                      />
+                    )}
+                    {skill.name}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
-        </div>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;
